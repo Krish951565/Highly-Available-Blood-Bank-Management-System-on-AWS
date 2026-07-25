@@ -45,7 +45,7 @@ The network boundary for the whole project. A custom VPC is carved into public a
 
 The compute layer running the actual application — donor registration, inventory lookups, blood request handling. Instances are launched in public subnets across multiple AZs and registered with the Target Group, so the load balancer always has more than one place to send traffic.
 
-##Application Load Balancer**
+## Application Load Balancer:
 
 The single public-facing entry point. Every client request lands here first. The ALB inspects incoming traffic, checks which instances are currently healthy, and forwards each request to one of them — spreading load evenly and giving the system somewhere to fail over to if an instance drops.
 
